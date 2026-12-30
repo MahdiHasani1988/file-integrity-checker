@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-integrity-checker"
+version = "0.1.0"
+description = "Create and verify SHA-256 manifests for files and directories."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+authors = [{name = "Open Source Contributors"}]
+
+[project.scripts]
+file_integrity_checker = "file_integrity_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+
+        [project.optional-dependencies]
+        dev = ["pytest>=8.0", "ruff>=0.6"]
+
+        [tool.ruff]
+        line-length = 100
+        target-version = "py310"
+
+        [tool.ruff.lint]
+        select = ["E", "F", "I", "UP"]
